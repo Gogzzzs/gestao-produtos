@@ -37,11 +37,19 @@ function App() {
         <h2 className="text-xl font-bold text-gray mb-4">
             Produtos Cadastrados
         </h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {produto.map(p => (
-              <CardProduto key={p.id} produto={p} onDelete={deletar}/>
-            ))}
-        </div>
+        {produto.length === 0 ? (
+          <div className="border border-dashed border-gray-300 rounded-lg p-8 text-center bg-white">
+            <p className="text-gray-600">
+              Nenhum produto cadastrado ainda.
+            </p>
+          </div>
+        ) : (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {produto.map(p => (
+                <CardProduto key={p.id} produto={p} onDelete={deletar} />
+              ))}
+            </div>
+          )}
       </section>
      </div>
     </>
