@@ -21,12 +21,23 @@ function App() {
   
   return (
     <>
-     <h1>Gestão de Produtos</h1>
-     <FormProduto onProdutoCriado={buscarProdutos}/>
-     <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-        {produto.map(p => (
-          <CardProduto key={p.id} produto={p} onDelete={deletar}/>
-        ))}
+    <div className="max-w-4xl mx-auto p-6">
+      <header className="mb-8">
+        <h1 className="text-3xl font-bold text-gray-800 mb-6">
+          Gestão de Produtos
+        </h1>
+        <p className="text-gray-600 mt-2">
+          Cadastre, visualize e delete 
+        </p>
+      </header>
+      <section className="bg-white border border-gray-200 rounded-lg shadow-sm p-6 mb-6">
+        <FormProduto onProdutoCriado={buscarProdutos}/>
+        <div>
+            {produto.map(p => (
+              <CardProduto key={p.id} produto={p} onDelete={deletar}/>
+            ))}
+        </div>
+      </section>
      </div>
     </>
   )
