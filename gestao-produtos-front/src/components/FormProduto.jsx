@@ -55,23 +55,56 @@ function FormProduto({onProdutoCriado}) {
     }
 
     return (
-        <>
-            <form onSubmit={handleSubmit}>
-                <input placeholder="Nome" value={form.nome}
-                    onChange={(e) => setForm({ ...form, nome: e.target.value })} />
-                <input placeholder="Descrição" value={form.descricao}
-                    onChange={(e) => setForm({ ...form, descricao: e.target.value })} />
-                <input placeholder="Preço" type="number" value={form.preco}
-                    onChange={(e) => setForm({ ...form, preco: e.target.value })} />
-                <input placeholder="Quantidade" type="number" value={form.quantidade}
-                    onChange={(e) => setForm({ ...form, quantidade: e.target.value })} />
-                <input type="file" accept="image/*" ref={img}/>
-                <button type="submit" disabled={carregando}>
-                    {carregando ? "Cadastrando..." : "Cadastrar"}
-                </button>
-            </form>
-        </>
+        <form onSubmit={handleSubmit} className="grid gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+            <input
+                className="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Nome"
+                value={form.nome}
+                onChange={(e) => setForm({ ...form, nome: e.target.value })}
+            />
+
+            <input
+                className="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Descrição"
+                value={form.descricao}
+                onChange={(e) => setForm({ ...form, descricao: e.target.value })}
+            />
+
+            <input
+                className="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Preço"
+                type="number"
+                value={form.preco}
+                onChange={(e) => setForm({ ...form, preco: e.target.value })}
+            />
+
+            <input
+                className="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="Quantidade"
+                type="number"
+                value={form.quantidade}
+                onChange={(e) => setForm({ ...form, quantidade: e.target.value })}
+            />
+            </div>
+
+            <input
+            className="block w-full text-sm text-gray-600 file:mr-4 file:rounded-md file:border-0 file:bg-gray-800 file:px-4 file:py-2 file:text-white hover:file:bg-gray-700"
+            type="file"
+            accept="image/*"
+            ref={img}
+            />
+
+            <button
+            className="bg-blue-600 text-white py-2 rounded-md font-medium hover:bg-blue-700 transition disabled:bg-gray-400"
+            type="submit"
+            disabled={carregando}
+            >
+            {carregando ? "Cadastrando..." : "Cadastrar"}
+            </button>
+        </form>
     )
+    
 
 }
 

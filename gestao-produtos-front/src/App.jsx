@@ -32,7 +32,12 @@ function App() {
       </header>
       <section className="bg-white border border-gray-200 rounded-lg shadow-sm p-6 mb-6">
         <FormProduto onProdutoCriado={buscarProdutos}/>
-        <div>
+      </section>
+      <section>
+        <h2 className="text-xl font-bold text-gray mb-4">
+            Produtos Cadastrados
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {produto.map(p => (
               <CardProduto key={p.id} produto={p} onDelete={deletar}/>
             ))}
