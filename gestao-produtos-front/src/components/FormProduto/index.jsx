@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import api from "../services/api";
+import api from "../../services/api";
 
 function FormProduto({onProdutoCriado}) {
     const [form, setForm] = useState({
@@ -17,7 +17,6 @@ function FormProduto({onProdutoCriado}) {
         setCarregando(true);
 
         const arq = img.current.files[0];
-        console.log(arq);
 
         const formData = new FormData();
         formData.append("file",arq);
@@ -32,13 +31,6 @@ function FormProduto({onProdutoCriado}) {
         );
 
         const dataCloudinary = await resCloudinary.json(); 
-
-        console.log(dataCloudinary);
-
-        console.log("enviando pro spring:", {
-                    ...form,
-                    imgUrl: dataCloudinary.secure_url,
-                });
 
         await api.post("/produtos", {
             ...form,
@@ -61,6 +53,7 @@ function FormProduto({onProdutoCriado}) {
                 className="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Nome"
                 value={form.nome}
+                required
                 onChange={(e) => setForm({ ...form, nome: e.target.value })}
             />
 
@@ -68,6 +61,7 @@ function FormProduto({onProdutoCriado}) {
                 className="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Descrição"
                 value={form.descricao}
+                required
                 onChange={(e) => setForm({ ...form, descricao: e.target.value })}
             />
 
@@ -76,6 +70,7 @@ function FormProduto({onProdutoCriado}) {
                 placeholder="Preço"
                 type="number"
                 value={form.preco}
+                required
                 onChange={(e) => setForm({ ...form, preco: e.target.value })}
             />
 
@@ -83,22 +78,24 @@ function FormProduto({onProdutoCriado}) {
                 className="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 placeholder="Quantidade"
                 type="number"
+                required
                 value={form.quantidade}
                 onChange={(e) => setForm({ ...form, quantidade: e.target.value })}
             />
             </div>
 
             <input
-            className="block w-full text-sm text-gray-600 file:mr-4 file:rounded-md file:border-0 file:bg-gray-800 file:px-4 file:py-2 file:text-white hover:file:bg-gray-700"
-            type="file"
-            accept="image/*"
-            ref={img}
+                className="block w-full text-sm text-gray-600 file:mr-4 file:rounded-md file:border-0 file:bg-gray-800 file:px-4 file:py-2 file:text-white hover:file:bg-gray-700 file:transition-colors file:duration-1000 "
+                type="file"
+                accept="image/*"
+                required
+                ref={img}
             />
 
             <button
-            className="bg-blue-600 text-white py-2 rounded-md font-medium hover:bg-blue-700 transition disabled:bg-gray-400"
-            type="submit"
-            disabled={carregando}
+                className="bg-blue-600 text-white py-2 rounded-md font-medium hover:bg-blue-700 duration-500 transition disabled:bg-gray-400"
+                type="submit"
+                disabled={carregando}
             >
             {carregando ? "Cadastrando..." : "Cadastrar"}
             </button>

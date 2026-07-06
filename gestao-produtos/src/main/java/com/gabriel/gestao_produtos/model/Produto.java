@@ -47,6 +47,7 @@ public class Produto {
     }
 
     public void setPreco(Double preco) {
+        if (preco < 0) preco = 0.0;
         this.preco = preco;
     }
 
@@ -55,6 +56,7 @@ public class Produto {
     }
 
     public void setQuantidade(int quantidade) {
+        if (quantidade < 0) quantidade = 0;
         this.quantidade = quantidade;
     }
 

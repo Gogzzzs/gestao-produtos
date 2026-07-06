@@ -19,6 +19,10 @@ public class ProdutoService {
         return repository.findAll();
     }
 
+    public List<Produto> listarByDescOrNome(String search) {
+        return repository.buscarPorDescOuNome(search);
+    }
+
     public Produto criar(Produto produto) {
         return repository.save(produto);
     }

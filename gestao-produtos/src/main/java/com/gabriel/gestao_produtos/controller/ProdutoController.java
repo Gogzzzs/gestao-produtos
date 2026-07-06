@@ -2,12 +2,10 @@ package com.gabriel.gestao_produtos.controller;
 
 import com.gabriel.gestao_produtos.model.Produto;
 import com.gabriel.gestao_produtos.service.ProdutoService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/produtos")
@@ -22,6 +20,10 @@ public class ProdutoController {
     @GetMapping
     public ResponseEntity<List<Produto>> listar() {
         return ResponseEntity.ok(service.listar());
+    }
+    @GetMapping("/search")
+    public ResponseEntity<List<Produto>> listarBySearch (@RequestParam("search") String search) {
+        return ResponseEntity.ok(service.listarByDescOrNome(search));
     }
 
     @PostMapping
