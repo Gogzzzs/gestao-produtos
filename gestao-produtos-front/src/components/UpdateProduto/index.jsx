@@ -112,8 +112,6 @@ function UpdateProduto({isOpen, onClose, produto}) {
                         </button>
                     </form>
                 </div>
-                
-
             </div>
         </>
     )

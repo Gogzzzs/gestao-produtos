@@ -5,6 +5,7 @@ import FormProduto from "../FormProduto";
 import SearchProduto from "../SearchProduto";
 import UpdateProduto from "../UpdateProduto";
 import { useSearchParams } from "react-router-dom";
+import Footer from "../Footer"
 
 function Home() {
   const [produto, setProduto] = useState([]);
@@ -71,6 +72,7 @@ function Home() {
           )}
       </section>
      </div>
+     <Footer/>
     </>
   )
 }
